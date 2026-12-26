@@ -1,0 +1,6 @@
+*.pt
+*.tmp
+input.txt
+.venv/
+__pycache__/
+*.log
