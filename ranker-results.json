@@ -1,0 +1,14 @@
+{
+  "n": 5835,
+  "correct": {
+    "consensus": 509,
+    "learned": 682
+  },
+  "novel_n": 5835,
+  "novel_correct": {
+    "consensus": 509,
+    "learned": 682
+  },
+  "wins": 276,
+  "losses": 103
+}

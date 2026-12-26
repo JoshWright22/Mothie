@@ -1,0 +1,33 @@
+{
+  "validation": {
+    "n": 5835,
+    "correct": {
+      "nearest": 106,
+      "transfer": 505,
+      "context": 511,
+      "consensus": 530
+    },
+    "novel_n": 5835,
+    "novel_correct": {
+      "nearest": 106,
+      "transfer": 505,
+      "context": 511,
+      "consensus": 530
+    }
+  },
+  "selected": "consensus",
+  "test": {
+    "n": 5835,
+    "correct": {
+      "nearest": 106,
+      "consensus": 509
+    },
+    "novel_n": 5835,
+    "novel_correct": {
+      "nearest": 106,
+      "consensus": 509
+    },
+    "wins": 503,
+    "losses": 100
+  }
+}

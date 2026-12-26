@@ -1,5 +1,7 @@
 # Experiments and results
 
+[Specialists and coding benchmarks](specialists.md) | [Research target and search protocol](research.md)
+
 ## <img src="../art/mint.svg" width="68" alt=""> Mothie Web
 
 [Download web.pt (2.57 MiB)](https://github.com/JoshWright22/Mothie/releases/download/v0.2.0/web.pt) and put it beside [Web.cmd](../Web.cmd). Follow the [Windows setup](#setup), then try these commands in PowerShell.
@@ -94,4 +96,4 @@ This 116,673-parameter model uses two transformer blocks and a 128-character con
 
 ## Research goals
 
-We want to understand how data, model size and training time affect language understanding. The original 744B effective parameter target remains a long-term ambition. For the Shakespeare experiment, the next goal is to beat 1.7024 validation loss with the same 2,000-update budget.
+We want to understand how data, model size and training time affect language understanding. The [research target](research.md) describes our long-term architecture goals. For the Shakespeare experiment, the next goal is to beat 1.7024 validation loss with the same 2,000-update budget.

@@ -1,0 +1,102 @@
+{
+  "library_sha256": "379cbb59b199e999073717da878fe51c9fdd1524a6e7cd1352bdb219c1df5fa5",
+  "passages": 11767,
+  "test": {
+    "ARC-Easy": {
+      "n": 2376,
+      "correct": 1278,
+      "no_retrieval": {
+        "correct": 606,
+        "wins": 914,
+        "losses": 242,
+        "paired_p": 3.12201397920942e-92
+      },
+      "strongest_match": {
+        "correct": 1217,
+        "wins": 274,
+        "losses": 213,
+        "paired_p": 0.006491775062465416
+      },
+      "excluding_exact_matches": {
+        "n": 2369,
+        "correct": 1272,
+        "no_retrieval": {
+          "correct": 605,
+          "wins": 909,
+          "losses": 242,
+          "paired_p": 3.085909563882607e-91
+        },
+        "strongest_match": {
+          "correct": 1212,
+          "wins": 273,
+          "losses": 213,
+          "paired_p": 0.00738122161634091
+        }
+      }
+    },
+    "ARC-Challenge": {
+      "n": 1172,
+      "correct": 388,
+      "no_retrieval": {
+        "correct": 333,
+        "wins": 253,
+        "losses": 198,
+        "paired_p": 0.010917098125705274
+      },
+      "strongest_match": {
+        "correct": 339,
+        "wins": 161,
+        "losses": 112,
+        "paired_p": 0.0035939591850486846
+      },
+      "excluding_exact_matches": {
+        "n": 1162,
+        "correct": 385,
+        "no_retrieval": {
+          "correct": 329,
+          "wins": 252,
+          "losses": 196,
+          "paired_p": 0.00928710368254181
+        },
+        "strongest_match": {
+          "correct": 336,
+          "wins": 160,
+          "losses": 111,
+          "paired_p": 0.003471286212955609
+        }
+      }
+    },
+    "SciQ": {
+      "n": 1000,
+      "correct": 680,
+      "no_retrieval": {
+        "correct": 227,
+        "wins": 523,
+        "losses": 70,
+        "paired_p": 1.1108403645585477e-86
+      },
+      "strongest_match": {
+        "correct": 629,
+        "wins": 116,
+        "losses": 65,
+        "paired_p": 0.00018473904784683582
+      },
+      "excluding_exact_matches": {
+        "n": 998,
+        "correct": 678,
+        "no_retrieval": {
+          "correct": 226,
+          "wins": 522,
+          "losses": 70,
+          "paired_p": 1.9599993600938473e-86
+        },
+        "strongest_match": {
+          "correct": 628,
+          "wins": 115,
+          "losses": 65,
+          "paired_p": 0.00023907686271627525
+        }
+      }
+    }
+  }
+}

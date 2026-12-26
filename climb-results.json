@@ -1,0 +1,51 @@
+{
+  "bank": 24000,
+  "training": 10000,
+  "trainable": 1763,
+  "validation": 5000,
+  "confirmation": 7680,
+  "candidates": {
+    "width16_experts0": {
+      "parameters": 209,
+      "validation_correct": [
+        539,
+        538,
+        527
+      ]
+    },
+    "width32_experts0": {
+      "parameters": 417,
+      "validation_correct": [
+        540,
+        533,
+        527
+      ]
+    },
+    "width16_experts4": {
+      "parameters": 1025,
+      "validation_correct": [
+        536,
+        534,
+        533
+      ]
+    },
+    "width16_experts8": {
+      "parameters": 1841,
+      "validation_correct": [
+        543,
+        534,
+        523
+      ]
+    }
+  },
+  "baseline_validation": 360,
+  "selected": "width16_experts0",
+  "check": {
+    "baseline": 570,
+    "correct": 788,
+    "wins": 325,
+    "losses": 107,
+    "paired_p": 1.2533278621529074e-26,
+    "passed": true
+  }
+}
