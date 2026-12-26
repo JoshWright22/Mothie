@@ -1,6 +1,7 @@
 import argparse
 import hashlib
 import math
+import sys
 from pathlib import Path
 from urllib.request import urlretrieve
 
@@ -65,6 +66,11 @@ def main():
     parser.add_argument('--sample', type=Path)
     parser.add_argument('--prompt', default='ROMEO:')
     args = parser.parse_args()
+    if sys.stdout.isatty():
+        activity = 'Sampling' if args.sample else 'Training'
+        print(r"   \ /")
+        print(r" (>'.'<)  Mothie", activity)
+        print(r" (/ : \)")
     torch.manual_seed(42)
     if args.sample:
         saved = torch.load(args.sample, map_location='cuda', weights_only=True)

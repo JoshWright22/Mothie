@@ -1,0 +1,21 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img">
+<title>Lilac moth</title>
+<g transform="translate(120 83)"><g fill="none" stroke="#372341" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<defs><g id="wing2"><path fill="#875fae" d="M5 12Q103 -22 76 45Q64 67 44 57Q22 74 5 27Z"/>
+<path fill="#cab0fa" d="M10 12Q68 7 68 31Q63 55 43 47Q24 61 10 23Z"/>
+<path fill="#cab0fa" d="M7 -5C48 -60 122 -80 106 -25Q98 1 86 7Q88 26 64 20Q51 37 10 9Z"/>
+<path fill="#875fae" stroke="none" d="M61 -42Q80 -29 55 -9Q75 -5 68 17Q83 21 83 5Q98 -5 104 -27Q119 -74 61 -42Z"/>
+<path stroke="#ffb7be" stroke-width="5" d="M76 -46Q91 -30 73 -10L78 -5"/>
+<ellipse fill="#ffb7be" cx="42" cy="-12" rx="10" ry="14" transform="rotate(41 42 -12)"/>
+<circle cx="44" cy="34" r="6" fill="#ffb7be" stroke="none"/>
+<path d="M9 -21Q10 -49 36 -61"/>
+<path fill="#ffb7be" d="M18 -43Q21 -70 42 -68Q44 -54 18 -43Z"/></g></defs>
+<use xlink:href="#wing2"/><use xlink:href="#wing2" transform="scale(-1 1)"/>
+<ellipse cy="32" rx="16" ry="24" fill="#ffb7be"/>
+<path d="M-13 37Q0 44 13 37"/>
+<path fill="#ffdda1" d="M-22 2Q-43 22 -23 26Q-20 40 -7 31Q0 43 9 31Q23 40 24 24Q41 19 22 3Z"/>
+<path fill="#fff2ce" d="M-31 -3Q-32 -23 -14 -27L-17 -34L-3 -30Q5 -41 10 -29Q32 -25 31 -3C32 25 -32 25 -31 -3Z"/>
+<g stroke-width="3"><path d="M9 -5q5 8 10 0"/><g transform="scale(-1 1)"><path d="M9 -5q5 8 10 0"/></g><path d="M-5 2Q0 9 5 2"/></g>
+<path stroke="#ff9895" stroke-width="5" d="M-22 4h5M17 4h5"/>
+</g></g>
+</svg>
