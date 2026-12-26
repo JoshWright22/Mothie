@@ -18,10 +18,10 @@ OUTPUT = Path('web.pt')
 CONFIG = dict(vocab=256, width=160, depth=4)
 
 
-def fetch(start, stop):
-    request = Request(SHARD, headers={'Range': f'bytes={start}-{stop-1}'})
+def fetch(start, stop, url=SHARD, size=SIZE):
+    request = Request(url, headers={'Range': f'bytes={start}-{stop-1}'})
     with urlopen(request, timeout=45) as response:
-        if response.headers.get('Content-Range') != f'bytes {start}-{stop-1}/{SIZE}':
+        if response.headers.get('Content-Range') != f'bytes {start}-{stop-1}/{size}':
             raise ValueError('Unexpected FineWeb shard range')
         data = response.read()
         if len(data) != stop-start:
@@ -29,17 +29,19 @@ def fetch(start, stop):
         return data
 
 
-def documents():
+def documents(groups=6):
     import pyarrow.parquet as pq
 
-    # Fetch only the footer and the prefix containing six complete row groups.
+    # Fetch only the footer and the prefix containing the requested row groups.
     tail = fetch(SIZE-8, SIZE)
     metadata = pq.read_metadata(io.BytesIO(fetch(SIZE-8-int.from_bytes(tail[:4], 'little'), SIZE)))
-    end = metadata.row_group(6).column(0).dictionary_page_offset
+    end = metadata.row_group(groups).column(0).dictionary_page_offset
     part = pq.ParquetFile(io.BytesIO(fetch(0, end)), metadata=metadata)
-    docs = part.read_row_groups(list(range(6)), columns=['text'])['text'].to_pylist()
-    if len(docs) != 6000:
+    docs = part.read_row_groups(list(range(groups)), columns=['text'])['text'].to_pylist()
+    if len(docs) != groups*1000:
         raise ValueError('Unexpected document count')
+    if groups > 6:
+        return b'\n\n'.join(d.encode() for d in docs[6000:])
     return [b'\n\n'.join(d.encode() for d in group)
             for group in (docs[:5800], docs[5800:5900], docs[5900:])]
 
@@ -61,7 +63,7 @@ def save(model, step, score):
     temp.replace(OUTPUT)
 
 
-def guard(model, step):
+def guard(model, step, checkpoint_fn=save):
     pause = os.getenv('FIREFIGHTER_PAUSE_FILE')
     checkpoint = os.getenv('FIREFIGHTER_CHECKPOINT_FILE')
     if pause and os.path.exists(pause):
@@ -72,7 +74,7 @@ def guard(model, step):
             time.sleep(1)
         ack.unlink(missing_ok=True)
     if checkpoint and os.path.exists(checkpoint):
-        save(model, step, None)
+        checkpoint_fn(model, step, None)
         raise SystemExit(75)
 
 

@@ -31,10 +31,10 @@ class Block(nn.Module):
 
 
 class Mothie(nn.Module):
-    def __init__(self, vocab, width=WIDTH, depth=2):
+    def __init__(self, vocab, width=WIDTH, depth=2, context=CONTEXT):
         super().__init__()
         self.tokens = nn.Embedding(vocab, width)
-        self.positions = nn.Embedding(CONTEXT, width)
+        self.positions = nn.Embedding(context, width)
         self.layers = nn.Sequential(*(Block(width) for _ in range(depth)),
                                     nn.LayerNorm(width),
                                     nn.Linear(width, vocab))

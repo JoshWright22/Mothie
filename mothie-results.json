@@ -1,0 +1,40 @@
+{
+  "sha256": "56be7a70918d17678d2de875e8545a93771569a08c6d843a4a9de6240ec12b10",
+  "step": 4000,
+  "ARC-Easy": {
+    "n": 2376,
+    "correct": 651,
+    "correct_norm": 653,
+    "accuracy": 0.273989898989899,
+    "accuracy_norm": 0.2748316498316498,
+    "chance": 0.25016133557800224,
+    "prompts_over_context": 0
+  },
+  "ARC-Challenge": {
+    "n": 1172,
+    "correct": 209,
+    "correct_norm": 267,
+    "accuracy": 0.17832764505119453,
+    "accuracy_norm": 0.22781569965870307,
+    "chance": 0.2501564277588168,
+    "prompts_over_context": 0
+  },
+  "HellaSwag": {
+    "n": 10042,
+    "correct": 2720,
+    "correct_norm": 2921,
+    "accuracy": 0.27086237801234814,
+    "accuracy_norm": 0.29087831109340767,
+    "chance": 0.25,
+    "prompts_over_context": 0
+  },
+  "MMLU": {
+    "n": 14042,
+    "correct": 3230,
+    "correct_norm": 3230,
+    "accuracy": 0.23002421307506055,
+    "accuracy_norm": 0.23002421307506055,
+    "chance": 0.25,
+    "prompts_over_context": 1886
+  }
+}

@@ -1,4 +1,6 @@
-# Experiments and results
+# Earlier experiments and results
+
+[Current Mothie model](mothie.md)
 
 [Specialists and coding benchmarks](specialists.md) | [Research target and search protocol](research.md)
 
@@ -8,7 +10,7 @@
 
 ~~~powershell
 .\Web.cmd --sample web.pt --prompt "The moon"
-.\Benchmark.cmd --output my-results.json
+.\Benchmark.cmd --model web.pt --output my-results.json
 ~~~
 
 The 1,340,096-parameter model uses four decoder blocks, four heads, width 160 and a context of 128 UTF-8 bytes. It can produce English-looking text but often loses the thread.
