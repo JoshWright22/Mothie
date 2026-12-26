@@ -30,7 +30,7 @@ class Block(nn.Module):
         return x + self.ff(x)
 
 
-class TaleWright(nn.Module):
+class Mothie(nn.Module):
     def __init__(self, vocab):
         super().__init__()
         self.tokens = nn.Embedding(vocab, WIDTH)
@@ -69,7 +69,7 @@ def main():
     if args.sample:
         saved = torch.load(args.sample, map_location='cuda', weights_only=True)
         chars = saved['chars']
-        model = TaleWright(len(chars)).cuda()
+        model = Mothie(len(chars)).cuda()
         model.load_state_dict(saved['weights'])
         sample(model, chars, args.prompt)
         return
@@ -89,7 +89,7 @@ def main():
     split = len(data)*9//10
     train = data[:split].unfold(0, CONTEXT+1, 1)
     valid = data[split:].unfold(0, CONTEXT+1, CONTEXT)
-    model = TaleWright(len(chars)).cuda()
+    model = Mothie(len(chars)).cuda()
     opt = torch.optim.AdamW(model.parameters(), lr=0.003, fused=True)
     print(torch.cuda.get_device_name(), sum(p.numel() for p in model.parameters()), 'parameters')
     best = math.inf

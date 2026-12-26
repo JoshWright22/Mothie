@@ -1,4 +1,4 @@
-# TaleWright
+# Mothie
 
 A from-scratch language model for experiments on one GPU. The long-term ambition is competitive general language performance. The 744B effective parameter idea is aspirational. This baseline is a character completion model, with no demonstrated chatbot or benchmark parity.
 
