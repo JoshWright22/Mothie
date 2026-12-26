@@ -15,9 +15,8 @@ WIDTH, CONTEXT, HEADS, BATCH = 64, 128, 4, 64
 
 
 class Block(nn.Module):
-    def __init__(self):
+    def __init__(self, d=WIDTH):
         super().__init__()
-        d = WIDTH
         self.qkv = nn.Sequential(nn.LayerNorm(d), nn.Linear(d, 3*d))
         self.out = nn.Linear(d, d)
         self.ff = nn.Sequential(nn.LayerNorm(d), nn.Linear(d, 4*d),
@@ -32,12 +31,13 @@ class Block(nn.Module):
 
 
 class Mothie(nn.Module):
-    def __init__(self, vocab):
+    def __init__(self, vocab, width=WIDTH, depth=2):
         super().__init__()
-        self.tokens = nn.Embedding(vocab, WIDTH)
-        self.positions = nn.Embedding(CONTEXT, WIDTH)
-        self.layers = nn.Sequential(Block(), Block(), nn.LayerNorm(WIDTH),
-                                    nn.Linear(WIDTH, vocab))
+        self.tokens = nn.Embedding(vocab, width)
+        self.positions = nn.Embedding(CONTEXT, width)
+        self.layers = nn.Sequential(*(Block(width) for _ in range(depth)),
+                                    nn.LayerNorm(width),
+                                    nn.Linear(width, vocab))
 
     def forward(self, ids):
         pos = torch.arange(ids.size(1), device=ids.device)
